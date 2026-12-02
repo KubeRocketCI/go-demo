@@ -1,0 +1,29 @@
+openapi: "3.0.0"
+info:
+  version: 1.0.0
+  title: go-demo API server
+paths:
+  /api/v1/hello:
+    get:
+      summary: Return a greeting
+      operationId: getHello
+      tags:
+        - Hello
+      responses:
+        '200':
+          description: Greeting message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HelloResponse'
+
+components:
+  schemas:
+    HelloResponse:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          example: Hello, World!
